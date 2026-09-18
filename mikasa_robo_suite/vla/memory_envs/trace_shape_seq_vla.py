@@ -668,6 +668,8 @@ class TraceShapeSeqVLABaseEnv(BaseEnv):
 
         active_shape_id = self.shape_sequence[batch, safe_active_idx]
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return {
             "success": success,
             "failed_submit": failed_submit,

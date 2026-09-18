@@ -73,6 +73,8 @@ class BatteriesCheckerEasyVLABaseEnv(BatteriesCheckerVLABaseEnv):
         info["socket_has_battery"][env_ids] = False
         info["socket_has_working"][env_ids] = False
         info["socket_battery_idx"][env_ids] = -1
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return info
 
 

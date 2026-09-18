@@ -231,6 +231,8 @@ class TakeItBackVLABaseEnv(BaseEnv):
             < self.GOAL_RADIUS
         )
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return {
             "success": is_cube_returned & self.goal_reached_status,
             "task_cue": self.task_cue,

@@ -657,6 +657,8 @@ class BatteriesCheckerVLABaseEnv(BaseEnv):
         self.socket_battery_idx = socket_battery_idx
         self.socket_has_working = socket_has_working
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return {
             "success": success,
             "action_mask": action_mask,

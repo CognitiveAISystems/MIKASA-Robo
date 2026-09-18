@@ -678,6 +678,8 @@ class SeqOfColorsVLABaseEnv(BaseEnv):
         self.next_target_mask = next_target_mask
         is_robot_static = self.agent.is_static(0.2)
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return {
             "obj_to_goal_pos": self.obj_to_goal_pos,
             "is_robot_static": is_robot_static,

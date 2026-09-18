@@ -350,6 +350,8 @@ class ShellGameTouchVLABaseEnv(BaseEnv):
         )
         self.is_mug_displacement_ok = self.mug_max_displacement <= self.MUG_DISPLACEMENT_SUCCESS_THRESH
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return dict(
             obj_to_goal_pos=self.obj_to_goal_pos,
             is_obj_placed=self.is_obj_placed,

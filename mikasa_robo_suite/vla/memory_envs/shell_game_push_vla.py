@@ -339,6 +339,8 @@ class ShellGamePushVLABaseEnv(BaseEnv):
         self.is_obj_placed = torch.linalg.norm(self.obj_to_goal_pos, axis=1) <= self.GOAL_THRESH * 1.6
         self.is_robot_static = self.agent.is_static(0.3)
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return dict(
             obj_to_goal_pos=self.obj_to_goal_pos,
             is_obj_placed=self.is_obj_placed,
