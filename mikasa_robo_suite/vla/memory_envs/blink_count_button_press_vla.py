@@ -531,6 +531,8 @@ class BlinkCountButtonPressVLABaseEnv(BaseEnv):
 
         self.obj_to_goal_pos = self.button_cap.pose.p - self.agent.tcp.pose.p
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return {
             "success": success,
             "failed": self.failed,

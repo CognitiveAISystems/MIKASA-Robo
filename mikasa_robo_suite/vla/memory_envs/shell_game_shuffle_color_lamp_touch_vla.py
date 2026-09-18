@@ -460,6 +460,8 @@ class ShellGameShuffleColorLampTouchVLABaseEnv(BaseEnv):
         self.is_robot_static = self.agent.is_static(0.2)
         success = self.is_obj_placed & self.is_robot_static & manip_mask
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return {
             "obj_to_goal_pos": self.obj_to_goal_pos,
             "is_obj_placed": self.is_obj_placed,

@@ -487,6 +487,8 @@ class TraceShapeVLABaseEnv(BaseEnv):
 
         self.obj_to_goal_pos = self.green_cube.pose.p - self.agent.tcp.pose.p
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return {
             "success": success,
             "action_mask": action_mask,

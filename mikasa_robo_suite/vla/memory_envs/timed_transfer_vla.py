@@ -356,6 +356,8 @@ class TimedTransferVLABaseEnv(BaseEnv):
         self.obj_to_goal_pos = self.red_disc.pose.p - self.blue_cube.pose.p
         is_grasped = self.agent.is_grasping(self.blue_cube)
 
+        if self._sim_device.is_cuda():
+            self.scene.px.gpu_apply_rigid_dynamic_data()
         return {
             "success": self.success_flag,
             "failed": self.failed,
