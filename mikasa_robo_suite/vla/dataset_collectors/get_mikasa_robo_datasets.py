@@ -107,6 +107,12 @@ SHELL_GAME_LAMP_ENVS = {
     "ShellGameColorLampTouch-VLA-v0",
 }
 
+BLINK_COUNT_ENVS = {
+    "BlinkCountButtonPressEasy-VLA-v0",
+    "BlinkCountButtonPressMedium-VLA-v0",
+    "BlinkCountButtonPressHard-VLA-v0",
+}
+
 EPISODE_TIMEOUT_BY_ENV = {
     "ShellGameTouch-VLA-v0": 30,
     "ShellGamePush-VLA-v0": 30,
@@ -152,6 +158,9 @@ EPISODE_TIMEOUT_BY_ENV = {
     "FindImposterShapeAndColor3x2-VLA-v0": 25,
     "FindImposterShapeAndColor3x3-VLA-v0": 25,
     "FindImposterShapeAndColor5x3-VLA-v0": 40,
+    "BlinkCountButtonPressEasy-VLA-v0": 150,
+    "BlinkCountButtonPressMedium-VLA-v0": 200,
+    "BlinkCountButtonPressHard-VLA-v0": 300,
 }
 
 
@@ -231,6 +240,15 @@ def env_info(env_id: str):
             (CurriculumPhaseNoopActionWrapper, {}),
             (RenderStepInfoWrapper, {}),
             (ShellGameRenderCupInfoWrapper, {}),
+            (RenderRewardInfoWrapper, {}),
+            (DebugRewardWrapper, {}),
+        ]
+    elif env_id in BLINK_COUNT_ENVS:
+        # Mirrors BLINK_COUNT_OVERLAYS in utils/apply_wrappers.py, whose entry for these
+        # envs declares no curriculum_wrapper -- so no CurriculumPhaseNoopActionWrapper here.
+        wrappers_list = [
+            (RenderPressProgressInfoWrapper, {}),
+            (RenderStepInfoWrapper, {}),
             (RenderRewardInfoWrapper, {}),
             (DebugRewardWrapper, {}),
         ]
